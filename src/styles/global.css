@@ -222,3 +222,8 @@ p {
 .intro-done [data-intro] {
   visibility: visible;
 }
+
+/* Long emails and codes never make the page wider than the screen. */
+a[href^='mailto:'] {
+  overflow-wrap: anywhere;
+}

@@ -89,6 +89,11 @@ const chatIcon =
     gap: clamp(2.5rem, 6vw, 4rem);
   }
 
+  /* Grid children may shrink below their content (a long email would widen the page). */
+  .contact__grid > * {
+    min-width: 0;
+  }
+
   .contact__photo {
     aspect-ratio: 4 / 3;
     overflow: hidden;
@@ -134,7 +139,7 @@ const chatIcon =
 
   .contact__facts > div {
     display: grid;
-    grid-template-columns: 8.5rem 1fr;
+    grid-template-columns: minmax(0, 8.5rem) minmax(0, 1fr);
     gap: 1rem;
     padding-block: 0.875rem;
     border-top: 1px solid var(--linea);
@@ -146,6 +151,15 @@ const chatIcon =
 
   .contact__facts dd {
     margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  /* Narrow phones: label above the value. */
+  @media (max-width: 29.99rem) {
+    .contact__facts > div {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.25rem;
+    }
   }
 
   .contact__facts a {

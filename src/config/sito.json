@@ -55,17 +55,20 @@
     "luoghi": {
       "funivia": {
         "lat": 45.7662,
-        "lng": 10.81339
+        "lng": 10.81339,
+        "etichetta": "sopra"
       },
       "castello": {
         "lat": 45.76619,
-        "lng": 10.80852
+        "lng": 10.80852,
+        "etichetta": "sotto"
       },
       "centro": {
         "lat": 45.76311,
         "lng": 10.80806
       }
-    }
+    },
+    "_nota_etichetta": "etichetta: dove sta il nome rispetto al punto (sopra, sotto, oppure niente = a destra). Serve quando due luoghi sono vicini."
   },
   "codici": {
     "_nota": "CIN e CIR di ogni appartamento sono in appartamenti.json."

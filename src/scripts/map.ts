@@ -2,6 +2,7 @@ interface Place {
   lat: number;
   lng: number;
   label: string;
+  etichetta?: string;
 }
 
 const escapeHtml = (text: string) =>
@@ -47,7 +48,7 @@ export function initMap() {
           keyboard: false,
         }).addTo(map);
 
-      markers.forEach((place) => pin(place));
+      markers.forEach((place) => pin(place, place.etichetta === 'sopra' ? 'map-pin--up' : place.etichetta === 'sotto' ? 'map-pin--down' : ''));
       if (house) pin(house, 'map-pin--house');
 
       const all = house ? [...markers, house] : markers;

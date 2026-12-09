@@ -208,6 +208,23 @@ const mapConfig = JSON.stringify({ markers, house });
     box-shadow: 0 1px 3px rgb(12 46 54 / 0.35);
   }
 
+  /* Two places close together: one name above its dot, one below. */
+  .map-pin--up,
+  .map-pin--down {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.15rem;
+  }
+
+  .map-pin--up {
+    flex-direction: column-reverse;
+    transform: translate(-6px, calc(-100% + 6px));
+  }
+
+  .map-pin--down {
+    transform: translate(-6px, -6px);
+  }
+
   .map-pin--house {
     font-size: 15px;
   }
