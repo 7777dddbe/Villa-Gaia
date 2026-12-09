@@ -18,14 +18,19 @@
     "anniPrenotabiliInAvanti": 2
   },
   "animali": {
-    "_nota": "[DA VERIFICARE] true = animali ammessi in quell'appartamento. Il vecchio sito ha il campo 'Cane/Hund' nel modulo: confermare la regola. supplementoTipo può essere per_soggiorno oppure per_notte.",
+    "_nota": "Animali su richiesta solo negli appartamenti indicati con true. Supplemento a notte. supplementoTipo può essere per_soggiorno oppure per_notte.",
     "ammessi": {
       "gaia1": false,
-      "gaia2": false,
-      "gaia3": false
+      "gaia2": true,
+      "gaia3": false,
+      "gaia4": false,
+      "gaia5": false,
+      "gaia6": false,
+      "gaia7": true,
+      "gaia8": true
     },
-    "supplementoEuro": 0,
-    "supplementoTipo": "per_soggiorno"
+    "supplementoEuro": 5,
+    "supplementoTipo": "per_notte"
   },
   "tassaSoggiorno": {
     "_nota": "[DA VERIFICARE] Non entra nel totale: viene mostrata come nota sotto il prezzo. Importo del Comune di Malcesine, da confermare.",
@@ -63,14 +68,7 @@
     }
   },
   "codici": {
-    "_nota": "Codici di registrazione degli appartamenti, dal vecchio sito. [DA COMPLETARE] CIN e LOC ufficiali, se ci sono.",
-    "registrazione": [
-      "M023045441",
-      "M023045442",
-      "M023045443"
-    ],
-    "loc": "[DA COMPLETARE]",
-    "cin": "[DA COMPLETARE]"
+    "_nota": "CIN e CIR di ogni appartamento sono in appartamenti.json."
   },
   "distanzeAPiedi": {
     "_nota": "Minuti a piedi dalla villa. Spiaggia a circa 300 m, centro storico a circa 1 km (dal sito di Villa Gaia). Se non ci sono funivia o castello qui sotto, non compaiono nell'elenco.",

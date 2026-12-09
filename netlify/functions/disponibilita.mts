@@ -7,7 +7,7 @@
  *   GOOGLE_CALENDAR_ID            the single Google Calendar where every event title names the apartment
  *   GOOGLE_SERVICE_ACCOUNT_EMAIL  the service account the calendar is shared with
  *   GOOGLE_PRIVATE_KEY            that service account's private key
- *   ICAL_GAIA1, ICAL_GAIA2, ICAL_GAIA3
+ *   ICAL_GAIA1 ... ICAL_GAIA8
  *                                 the Booking.com iCal export link of each apartment
  * "fonte" lists the calendars read, joined by "+". With none of them it answers from
  * netlify/dati-prova.json ("fonte": "prova"), so the site works before any calendar is connected.

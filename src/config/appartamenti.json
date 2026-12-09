@@ -1,17 +1,18 @@
 {
-  "_leggimi": "I dati di ogni appartamento. I testi tradotti (tipo, piano, vista, servizi) sono in src/i18n. null = [DA COMPLETARE]. Le foto vanno in src/assets/foto/<id>/ (es. src/assets/foto/gaia1/). Il nome compare anche nel titolo degli eventi di Google Calendar, ad esempio 'Gaia 1 - famiglia Müller'.",
-  "_nota_verifica": "[DA VERIFICARE] Piano, vista, posti letto, tipo e foto dei tre appartamenti sono stimati dalle foto: confermare con il proprietario.",
+  "_leggimi": "I dati di ogni appartamento. I testi tradotti (tipo, piano, vista, servizi) sono in src/i18n. null = dato mancante: la riga non compare sul sito. Le foto vanno in src/assets/foto/<id>/ (es. src/assets/foto/gaia1/). Il nome compare anche nel titolo degli eventi di Google Calendar, ad esempio 'Gaia 1 - famiglia Müller'. postiLetto è il numero massimo di ospiti.",
+  "_nota_foto": "[DA VERIFICARE] Le foto sono assegnate agli appartamenti a occhio: confermare quale foto va in quale appartamento.",
   "appartamenti": [
     {
       "id": "gaia1",
       "nome": "Gaia 1",
-      "tipo": "appartamento",
+      "tipo": "bilocale",
       "piano": "terra",
-      "vista": "giardino",
-      "postiLetto": 4,
+      "vista": "montagne",
+      "postiLetto": 3,
       "letti": null,
       "metraturaMq": null,
-      "cin": null,
+      "cin": "IT023045B4UOCU8Z2K",
+      "cir": "023045-LOC-00629",
       "servizi": [
         "parcheggio",
         "wifi",
@@ -19,19 +20,20 @@
         "tv",
         "riscaldamento",
         "piscina",
-        "terrazza"
+        "balcone"
       ]
     },
     {
       "id": "gaia2",
       "nome": "Gaia 2",
-      "tipo": "appartamento",
-      "piano": "primo",
-      "vista": "lago_ulivi",
+      "tipo": "trilocale",
+      "piano": "terra",
+      "vista": null,
       "postiLetto": 4,
       "letti": null,
       "metraturaMq": null,
-      "cin": null,
+      "cin": "IT023045B4Q88VDWA6",
+      "cir": "023045-LOC-00630",
       "servizi": [
         "parcheggio",
         "wifi",
@@ -39,19 +41,20 @@
         "tv",
         "riscaldamento",
         "piscina",
-        "terrazza"
+        "due_camere"
       ]
     },
     {
       "id": "gaia3",
       "nome": "Gaia 3",
-      "tipo": "appartamento",
-      "piano": "primo",
-      "vista": "lago_ulivi",
-      "postiLetto": 2,
+      "tipo": "trilocale",
+      "piano": "secondo",
+      "vista": "lago",
+      "postiLetto": 5,
       "letti": null,
       "metraturaMq": null,
-      "cin": null,
+      "cin": "IT023045B4ZFY27JKO",
+      "cir": "023045-LOC-00631",
       "servizi": [
         "parcheggio",
         "wifi",
@@ -59,7 +62,118 @@
         "tv",
         "riscaldamento",
         "piscina",
-        "terrazza"
+        "balcone",
+        "lavastoviglie"
+      ]
+    },
+    {
+      "id": "gaia4",
+      "nome": "Gaia 4",
+      "tipo": "trilocale_superior",
+      "piano": null,
+      "vista": "lago",
+      "postiLetto": 4,
+      "letti": null,
+      "metraturaMq": null,
+      "cin": "IT023045B434PNTZK7",
+      "cir": "023045-LOC-00632",
+      "servizi": [
+        "parcheggio",
+        "wifi",
+        "cucina",
+        "tv",
+        "riscaldamento",
+        "piscina",
+        "tre_balconi",
+        "terrazza_tetto"
+      ]
+    },
+    {
+      "id": "gaia5",
+      "nome": "Gaia 5",
+      "tipo": "bilocale",
+      "piano": "rialzato",
+      "vista": "lago_laterale",
+      "postiLetto": 3,
+      "letti": null,
+      "metraturaMq": null,
+      "cin": "IT023045B4QCP3XPFU",
+      "cir": "023045-LOC-00633",
+      "servizi": [
+        "parcheggio",
+        "wifi",
+        "cucina",
+        "tv",
+        "riscaldamento",
+        "piscina",
+        "balcone",
+        "lavastoviglie"
+      ]
+    },
+    {
+      "id": "gaia6",
+      "nome": "Gaia 6",
+      "tipo": "bilocale_superior",
+      "piano": "secondo",
+      "vista": "lago",
+      "postiLetto": 2,
+      "letti": null,
+      "metraturaMq": null,
+      "cin": "IT023045B4LGZVXIQJ",
+      "cir": "023045-LOC-00634",
+      "servizi": [
+        "parcheggio",
+        "wifi",
+        "cucina",
+        "tv",
+        "riscaldamento",
+        "piscina",
+        "due_balconi",
+        "lavastoviglie"
+      ]
+    },
+    {
+      "id": "gaia7",
+      "nome": "Gaia 7",
+      "tipo": "bilocale",
+      "piano": "terra",
+      "vista": "piscina",
+      "postiLetto": 3,
+      "letti": null,
+      "metraturaMq": null,
+      "cin": "IT023045B4WUOSLVLG",
+      "cir": "023045-LOC-00635",
+      "servizi": [
+        "parcheggio",
+        "wifi",
+        "cucina",
+        "tv",
+        "riscaldamento",
+        "piscina",
+        "terrazza_tetto"
+      ]
+    },
+    {
+      "id": "gaia8",
+      "nome": "Gaia 8",
+      "tipo": "bilocale_superior",
+      "piano": "terra",
+      "vista": "giardino_privato",
+      "postiLetto": 3,
+      "letti": null,
+      "metraturaMq": null,
+      "cin": "IT023045B48RPQRKMY",
+      "cir": "023045-LOC-00636",
+      "servizi": [
+        "parcheggio",
+        "wifi",
+        "cucina",
+        "tv",
+        "riscaldamento",
+        "piscina",
+        "giardino_privato",
+        "terrazza_tetto",
+        "lavastoviglie"
       ]
     }
   ]

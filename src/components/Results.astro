@@ -65,7 +65,7 @@ const config = JSON.stringify({ locale: t.locale, texts: r, search: t.search });
                 <p class="card__meta">
                   {t.types[apt.tipo as keyof typeof t.types]}
                   <br />
-                  {fill(t.apartments.sleeps, { n: apt.postiLetto })}. {t.apartments.view}: {t.views[apt.vista as keyof typeof t.views]}
+                  {fill(t.apartments.sleeps, { n: apt.postiLetto })}{apt.vista && `. ${t.apartments.view}: ${t.views[apt.vista as keyof typeof t.views]}`}
                 </p>
               </header>
 

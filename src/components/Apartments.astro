@@ -33,7 +33,13 @@ const icons: Record<string, string> = {
   tv: '<rect x="3" y="5" width="18" height="12" rx="2.5"/><path d="M9 20.5h6M12 17v3.5"/>',
   riscaldamento: '<path d="M12 3.5c1.2 3-3.2 4.6-3.2 8.2a3.2 3.2 0 0 0 6.4 0c0-1.4-.6-2.3-1.2-3.2-.2 1-.8 1.6-1.6 1.8.6-2.4.4-4.6-.4-6.8Z"/><path d="M7 20.5h10"/>',
   piscina: '<path d="M3 16c2 0 2-1.5 4.5-1.5S10 16 12 16s2-1.5 4.5-1.5S19 16 21 16M3 20c2 0 2-1.5 4.5-1.5S10 20 12 20s2-1.5 4.5-1.5S19 20 21 20"/><path d="M8 12V6.5a2 2 0 0 1 4 0M14 12V6.5a2 2 0 0 1 4 0M8 9h6M8 12h6"/>',
-  terrazza: '<path d="M3 10.5h18M5 10.5V20M19 10.5V20M9 10.5V20M15 10.5V20M3 20h18"/><path d="M4 10.5 12 4l8 6.5"/>',
+  balcone: '<path d="M3 12.5h18M4.5 12.5V20M19.5 12.5V20M8.5 12.5V20M12 12.5V20M15.5 12.5V20M3 20h18"/><path d="M7 12.5V4.5h10v8"/>',
+  due_balconi: '<path d="M3 12.5h18M4.5 12.5V20M19.5 12.5V20M8.5 12.5V20M12 12.5V20M15.5 12.5V20M3 20h18"/><path d="M7 12.5V4.5h10v8"/>',
+  tre_balconi: '<path d="M3 12.5h18M4.5 12.5V20M19.5 12.5V20M8.5 12.5V20M12 12.5V20M15.5 12.5V20M3 20h18"/><path d="M7 12.5V4.5h10v8"/>',
+  terrazza_tetto: '<path d="M3 11 12 4l9 7"/><path d="M5.5 9v11h13V9"/><path d="M8 14h8M8 14v6M16 14v6"/>',
+  giardino_privato: '<path d="M12 21v-7"/><path d="M12 14c-3.6 0-6-2.3-6-5.4C6 5.4 8.6 3 12 3s6 2.4 6 5.6c0 3.1-2.4 5.4-6 5.4Z"/><path d="M4 21h16"/>',
+  lavastoviglie: '<rect x="4.5" y="3" width="15" height="18" rx="2.5"/><path d="M4.5 7.5h15"/><circle cx="12" cy="14.2" r="3.6"/><path d="M7.5 5.2h.01M10 5.2h.01"/>',
+  due_camere: '<path d="M3 18.5V8M3 14.5h18v4M21 14.5v-2.5a3 3 0 0 0-3-3h-6.5v5.5"/><circle cx="7" cy="11.5" r="1.8"/>',
   cucina: '<path d="M4.5 10.5h15v5a4 4 0 0 1-4 4h-7a4 4 0 0 1-4-4v-5ZM2.5 10.5h2M19.5 10.5h2M9.5 7.5c0-1.2 1-1.6 1-3M13.5 7.5c0-1.2 1-1.6 1-3"/>',
   self_checkin:
     '<rect x="5.5" y="3" width="13" height="18" rx="3"/><g fill="currentColor" stroke="none"><circle cx="9.2" cy="8" r="1"/><circle cx="12" cy="8" r="1"/><circle cx="14.8" cy="8" r="1"/><circle cx="9.2" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="14.8" cy="12" r="1"/><circle cx="9.2" cy="16" r="1"/><circle cx="12" cy="16" r="1"/><circle cx="14.8" cy="16" r="1"/></g>',
@@ -43,8 +49,8 @@ const apartments = data.appartamenti.map((apt) => ({
   ...apt,
   photos: photosOf(apt.id),
   type: t.types[apt.tipo as keyof typeof t.types],
-  floor: t.floors[apt.piano as keyof typeof t.floors],
-  view: t.views[apt.vista as keyof typeof t.views],
+  floor: apt.piano ? t.floors[apt.piano as keyof typeof t.floors] : null,
+  view: apt.vista ? t.views[apt.vista as keyof typeof t.views] : null,
   beds: bedsText(apt.letti),
   pets: Boolean(petsAllowed[apt.id]),
 }));
@@ -55,7 +61,8 @@ const apartments = data.appartamenti.map((apt) => ({
     <h2 id="apartments-title" class="section__title" data-reveal>{a.title}</h2>
     <p class="section__intro" data-reveal>{a.intro}</p>
 
-    <div class="apts__tabs" role="tablist" aria-label={a.tabs} data-apt-tabs>
+    <div class="apts__tabs-scroll">
+    <div class="apts__tabs" role="tablist" aria-label={a.tabs} style={`--count: ${apartments.length}`} data-apt-tabs>
       <span class="apts__indicator" aria-hidden="true" data-apt-indicator></span>
       {
         apartments.map((apt, i) => (
@@ -74,6 +81,7 @@ const apartments = data.appartamenti.map((apt) => ({
           </button>
         ))
       }
+    </div>
     </div>
   </div>
 
@@ -142,31 +150,37 @@ const apartments = data.appartamenti.map((apt) => ({
               <p class="apt__type">{apt.type}</p>
 
               <dl class="apt__facts">
-                <div>
-                  <dt>{a.floor}</dt>
-                  <dd>{apt.floor}</dd>
-                </div>
-                <div>
-                  <dt>{a.view}</dt>
-                  <dd>{apt.view}</dd>
-                </div>
+                {apt.floor && (
+                  <div>
+                    <dt>{a.floor}</dt>
+                    <dd>{apt.floor}</dd>
+                  </div>
+                )}
+                {apt.view && (
+                  <div>
+                    <dt>{a.view}</dt>
+                    <dd>{apt.view}</dd>
+                  </div>
+                )}
                 <div>
                   <dt>{a.sleepsLabel}</dt>
                   <dd>{apt.postiLetto}</dd>
                 </div>
-                <div>
-                  <dt>{a.beds}</dt>
-                  <dd>{apt.beds ?? <Missing what={`appartamenti.json → ${apt.id} → letti`} />}</dd>
-                </div>
-                <div>
-                  <dt>{a.size}</dt>
-                  <dd>
-                    {apt.metraturaMq ? `${apt.metraturaMq} m²` : <Missing what={`appartamenti.json → ${apt.id} → metraturaMq`} />}
-                  </dd>
-                </div>
+                {apt.beds && (
+                  <div>
+                    <dt>{a.beds}</dt>
+                    <dd>{apt.beds}</dd>
+                  </div>
+                )}
+                {apt.metraturaMq && (
+                  <div>
+                    <dt>{a.size}</dt>
+                    <dd>{apt.metraturaMq} m²</dd>
+                  </div>
+                )}
                 <div>
                   <dt>{a.pets}</dt>
-                  <dd class:list={{ 'apt__pets-yes': apt.pets }}>{apt.pets ? a.petsYes : a.petsNo}</dd>
+                  <dd class:list={{ 'apt__pets-yes': apt.pets }}>{apt.pets ? fill(a.petsYes, { euro: site.animali.supplementoEuro }) : a.petsNo}</dd>
                 </div>
               </dl>
             </div>
@@ -196,12 +210,25 @@ const apartments = data.appartamenti.map((apt) => ({
 
 <style is:global>
   /* ---------- Tab ---------- */
+  /* With many apartments the tabs scroll sideways on small screens. */
+  .apts__tabs-scroll {
+    margin-top: clamp(2rem, 5vw, 3.25rem);
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .apts__tabs-scroll::-webkit-scrollbar {
+    display: none;
+  }
+
   .apts__tabs {
     position: relative;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    max-width: 34rem;
-    margin-top: clamp(2rem, 5vw, 3.25rem);
+    grid-template-columns: repeat(var(--count, 3), minmax(6.25rem, 1fr));
+    width: max-content;
+    min-width: min(100%, calc(var(--count, 3) * 8rem));
     padding: 0.3125rem;
     border-radius: var(--r-lg);
     background: var(--calcare);
@@ -212,7 +239,7 @@ const apartments = data.appartamenti.map((apt) => ({
     top: 0.3125rem;
     bottom: 0.3125rem;
     left: 0.3125rem;
-    width: calc((100% - 0.625rem) / 3);
+    width: calc((100% - 0.625rem) / var(--count, 3));
     border-radius: calc(var(--r-lg) - 0.3125rem);
     background: var(--calce);
     box-shadow: var(--shadow-1);

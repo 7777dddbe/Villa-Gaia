@@ -4,7 +4,7 @@
   "ogLocale": "en_GB",
   "meta": {
     "title": "Villa Gaia | Apartments with pool in Malcesine, Lake Garda",
-    "description": "Three holiday apartments with a pool, garden and private parking in Malcesine on Lake Garda. 300 metres from the lake, in a quiet olive grove, 1 km from the old town. Book direct with us."
+    "description": "Eight holiday apartments with a pool, garden and private parking in Malcesine on Lake Garda: one and two-bedroom apartments, many with a lake view. 300 metres from the lake, in a quiet olive grove, 1 km from the old town. Book direct with us."
   },
   "nav": {
     "skip": "Skip to content",
@@ -88,7 +88,7 @@
   },
   "apartments": {
     "title": "The apartments",
-    "intro": "Three apartments surrounded by green, on the ground and first floor, all with a terrace or balcony.",
+    "intro": "Eight one and two-bedroom apartments. On the ground floor with a garden or a roof terrace, on the upper floors with lake-view balconies.",
     "sleeps": "Sleeps {n}",
     "floor": "Floor",
     "view": "View",
@@ -102,22 +102,30 @@
     "tabs": "Choose an apartment",
     "gallery": "Photos of {nome}",
     "pets": "Pets",
-    "petsYes": "Welcome",
+    "petsYes": "On request, € {euro} per night",
     "petsNo": "Not allowed",
     "sleepsLabel": "Sleeps",
     "type": "Type",
     "book": "Check dates for {nome}"
   },
   "types": {
-    "appartamento": "Apartment"
+    "bilocale": "One-bedroom apartment",
+    "bilocale_superior": "Superior one-bedroom apartment",
+    "trilocale": "Two-bedroom apartment",
+    "trilocale_superior": "Superior two-bedroom apartment"
   },
   "floors": {
+    "terra": "Ground floor",
+    "rialzato": "Raised ground floor",
     "primo": "First floor",
-    "terra": "Ground floor"
+    "secondo": "Second floor"
   },
   "views": {
-    "giardino": "Garden",
-    "lago_ulivi": "Lake and olive trees"
+    "lago": "Lake",
+    "lago_laterale": "Side lake view",
+    "montagne": "Mountains",
+    "piscina": "Pool",
+    "giardino_privato": "Private garden"
   },
   "beds": {
     "matrimoniale": {
@@ -136,7 +144,13 @@
     "tv": "Satellite TV",
     "riscaldamento": "Heating",
     "piscina": "Pool with sun loungers and parasols",
-    "terrazza": "Terrace or balcony"
+    "balcone": "Balcony",
+    "due_balconi": "2 balconies",
+    "tre_balconi": "3 balconies",
+    "terrazza_tetto": "Roof terrace",
+    "giardino_privato": "Private garden",
+    "lavastoviglie": "Dishwasher",
+    "due_camere": "2 bedrooms"
   },
   "location": {
     "title": "Where we are",

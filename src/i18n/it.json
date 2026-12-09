@@ -4,7 +4,7 @@
   "ogLocale": "it_IT",
   "meta": {
     "title": "Villa Gaia | Appartamenti con piscina a Malcesine, Lago di Garda",
-    "description": "Tre appartamenti vacanza con piscina, giardino e parcheggio privato a Malcesine, sul Lago di Garda. A 300 metri dal lago, in un uliveto tranquillo, a 1 km dal centro storico. Prenota diretto con noi."
+    "description": "Otto appartamenti vacanza con piscina, giardino e parcheggio privato a Malcesine, sul Lago di Garda: bilocali e trilocali, molti con vista lago. A 300 metri dal lago, in un uliveto tranquillo, a 1 km dal centro storico. Prenota diretto con noi."
   },
   "nav": {
     "skip": "Vai al contenuto",
@@ -88,7 +88,7 @@
   },
   "apartments": {
     "title": "Gli appartamenti",
-    "intro": "Tre appartamenti nel verde, al piano terra e al primo piano, tutti con terrazza o balcone.",
+    "intro": "Otto appartamenti tra bilocali e trilocali. Al piano terra con giardino o terrazza sul tetto, ai piani alti con balconi vista lago.",
     "sleeps": "{n} posti letto",
     "floor": "Piano",
     "view": "Vista",
@@ -102,22 +102,30 @@
     "tabs": "Scegli un appartamento",
     "gallery": "Foto di {nome}",
     "pets": "Animali",
-    "petsYes": "Ammessi",
+    "petsYes": "Su richiesta, {euro} € a notte",
     "petsNo": "Non ammessi",
     "sleepsLabel": "Posti letto",
     "type": "Tipo",
     "book": "Verifica le date per {nome}"
   },
   "types": {
-    "appartamento": "Appartamento"
+    "bilocale": "Bilocale",
+    "bilocale_superior": "Bilocale superior",
+    "trilocale": "Trilocale",
+    "trilocale_superior": "Trilocale superior"
   },
   "floors": {
+    "terra": "Piano terra",
+    "rialzato": "Piano rialzato",
     "primo": "Primo piano",
-    "terra": "Piano terra"
+    "secondo": "Secondo piano"
   },
   "views": {
-    "giardino": "Giardino",
-    "lago_ulivi": "Lago e ulivi"
+    "lago": "Lago",
+    "lago_laterale": "Lago laterale",
+    "montagne": "Montagne",
+    "piscina": "Piscina",
+    "giardino_privato": "Giardino privato"
   },
   "beds": {
     "matrimoniale": {
@@ -136,7 +144,13 @@
     "tv": "TV satellitare",
     "riscaldamento": "Riscaldamento",
     "piscina": "Piscina con lettini e ombrelloni",
-    "terrazza": "Terrazza o balcone"
+    "balcone": "Balcone",
+    "due_balconi": "2 balconi",
+    "tre_balconi": "3 balconi",
+    "terrazza_tetto": "Terrazza sul tetto",
+    "giardino_privato": "Giardino privato",
+    "lavastoviglie": "Lavastoviglie",
+    "due_camere": "2 camere da letto"
   },
   "location": {
     "title": "Dove siamo",

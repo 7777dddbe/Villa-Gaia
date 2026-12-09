@@ -55,7 +55,7 @@ function initGallery(root: HTMLElement): Gallery {
 }
 
 /**
- * Apartment tabs (Gaia 1, Gaia 2, Gaia 3). Switching is a short choreography:
+ * Apartment tabs (Gaia 1 ... Gaia 8). Switching is a short choreography:
  * the old panel steps back, the new photos slide in from the side of the chosen tab.
  */
 export function initApartments() {
@@ -95,6 +95,7 @@ export function initApartments() {
 
   function select(index: number, focus = false) {
     if (focus) tabs[index].focus();
+    tabs[index].scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: reduceMotion() ? 'auto' : 'smooth' });
     if (index === active) return;
     const direction = index > active ? 1 : -1;
     const previous = panels[active];

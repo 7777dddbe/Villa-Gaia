@@ -21,7 +21,7 @@ Ti elenca tutto ciò che è ancora `[DA COMPLETARE]`. **Prima di andare online s
 
 - `sito.json` → `contatti.whatsapp` (solo cifre con prefisso, es. `393331234567`) e `contatti.email`
 - `prezzi.json` → i prezzi e i periodi veri (quelli di adesso sono di esempio)
-- le foto degli appartamenti in `src/assets/foto/gaia1`, `gaia2`, `gaia3`
+- le foto degli appartamenti in `src/assets/foto/gaia1` ... `gaia8`
 
 Il resto (metrature, coordinate, recensioni...) si può aggiungere anche dopo: le etichette gialle `[DA COMPLETARE]` restano visibili sul sito finché il dato manca.
 
@@ -61,7 +61,7 @@ Il file `.gitignore` esclude già le cartelle pesanti e il file `.env` con le ch
 
 ## 4. Collega Google Calendar e Booking.com
 
-Il sito legge **un solo calendario Google**. Ogni prenotazione è un evento il cui titolo contiene il nome dell'appartamento: `Gaia 1`, `Gaia 2` o `Gaia 3`. Esempi: "Gaia 1 - famiglia Müller", "gaia 3 Rossi 4 pers.".
+Il sito legge **un solo calendario Google**. Ogni prenotazione è un evento il cui titolo contiene il nome dell'appartamento: `Gaia 1`, `Gaia 2` ... fino a `Gaia 8`. Esempi: "Gaia 1 - famiglia Müller", "gaia 3 Rossi 4 pers.".
 
 - Un evento di tutto il giorno dal giorno di arrivo al giorno di partenza va benissimo. Il giorno di partenza resta prenotabile da chi arriva.
 - Un evento che nomina due appartamenti ("Gaia 2 + Gaia 3") li blocca tutti e due.
@@ -121,7 +121,7 @@ Il sito legge da solo anche le prenotazioni di Booking: non serve copiarle in Go
 **Trovare il link nell'extranet di Booking** (https://admin.booking.com):
 
 1. Apri **Tariffe e disponibilità → Sincronizza calendari**.
-2. Accanto all'appartamento (Gaia 1, Gaia 2 o Gaia 3) scegli **Aggiungi connessione calendario**, oppure apri la connessione che c'è già.
+2. Accanto all'appartamento (da Gaia 1 a Gaia 8) scegli **Aggiungi connessione calendario**, oppure apri la connessione che c'è già.
 3. Nella parte **Esporta calendario** copia il link (pulsante **Copia**). Non serve importare niente.
 4. Ripeti per gli altri appartamenti. Se su Booking i tre appartamenti sono strutture separate, cambia struttura in alto e rifai i passi.
 
@@ -134,6 +134,11 @@ Le voci possono avere nomi un po' diversi a seconda della versione dell'extranet
 | `ICAL_GAIA1` | il link di Gaia 1 |
 | `ICAL_GAIA2` | il link di Gaia 2 |
 | `ICAL_GAIA3` | il link di Gaia 3 |
+| `ICAL_GAIA4` | il link di Gaia 4 |
+| `ICAL_GAIA5` | il link di Gaia 5 |
+| `ICAL_GAIA6` | il link di Gaia 6 |
+| `ICAL_GAIA7` | il link di Gaia 7 |
+| `ICAL_GAIA8` | il link di Gaia 8 |
 
 Spunta **Contains secret values**: chi ha il link vede le tue date occupate. Un appartamento che non è su Booking si lascia semplicemente senza variabile. Poi **Deploys → Trigger deploy → Deploy site** e verifica come al punto 4e.
 

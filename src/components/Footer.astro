@@ -2,6 +2,7 @@
 import LangSwitch from './LangSwitch.astro';
 import Missing from './Missing.astro';
 import site from '../config/sito.json';
+import data from '../config/appartamenti.json';
 import { dictionary, fill, type Lang } from '../i18n';
 import { isMissing } from '../lib/placeholder';
 import { hasWhatsApp, whatsappUrl } from '../lib/whatsapp';
@@ -13,7 +14,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = dictionary(lang);
-const { indirizzo, orari, codici, contatti } = site;
+const { indirizzo, orari, contatti } = site;
 const email = contatti.email;
 const year = new Date().getFullYear();
 ---
@@ -55,12 +56,16 @@ const year = new Date().getFullYear();
         </ul>
       </section>
 
-      <section>
+      <section class="footer__codes-section">
         <h2>{t.footer.codes}</h2>
         <ul class="footer__codes">
-          {codici.registrazione.map((code) => <li>{code}</li>)}
-          {!isMissing(codici.cin) && <li>CIN {codici.cin}</li>}
-          {!isMissing(codici.loc) && <li>LOC {codici.loc}</li>}
+          {
+            data.appartamenti.map((apt) => (
+              <li>
+                <strong>{apt.nome}</strong> · <span class="footer__code">CIN {apt.cin}</span> · <span class="footer__code">CIR {apt.cir}</span>
+              </li>
+            ))
+          }
         </ul>
       </section>
     </div>
@@ -114,8 +119,20 @@ const year = new Date().getFullYear();
     font-style: normal;
   }
 
+  .footer__codes-section {
+    grid-column: 1 / -1;
+  }
+
   .footer__codes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+    gap: 0.25rem 2rem;
+    font-size: var(--t-14);
     font-variant-numeric: tabular-nums;
+  }
+
+  .footer__code {
+    white-space: nowrap;
   }
 
   .footer__bottom {

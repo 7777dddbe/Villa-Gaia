@@ -54,7 +54,7 @@ export function lodgingSchema({ url, description, image }: { url: string; descri
       '@type': 'Apartment',
       name: a.nome,
       occupancy: { '@type': 'QuantitativeValue', maxValue: a.postiLetto },
-      floorLevel: a.piano === 'terra' ? '0' : '1',
+      ...(a.piano ? { floorLevel: ({ terra: '0', rialzato: '0', primo: '1', secondo: '2' } as Record<string, string>)[a.piano] } : {}),
       petsAllowed: Boolean(petsAllowed[a.id]),
       ...(a.metraturaMq ? { floorSize: { '@type': 'QuantitativeValue', value: a.metraturaMq, unitCode: 'MTK' } } : {}),
     })),

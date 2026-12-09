@@ -1,6 +1,6 @@
 # Villa Gaia, sito web
 
-Sito statico (Astro + GSAP) per i tre appartamenti di Villa Gaia a Malcesine, Lago di Garda. Stesso sistema di prenotazione e stesso stile di Villa Mamma. Pensato per Netlify, dominio residencevillagaia.com.
+Sito statico (Astro + GSAP) per gli otto appartamenti di Villa Gaia a Malcesine, Lago di Garda. Stesso sistema di prenotazione e stesso stile di Villa Mamma. Pensato per Netlify, dominio residencevillagaia.com.
 
 ## Cosa modificare, e dove
 
@@ -17,17 +17,32 @@ Tutto ciò che cambia spesso sta in file di configurazione, non nel codice.
 | Posizione della villa sulla mappa | `src/config/sito.json` → `indirizzo.lat` e `indirizzo.lng` |
 | Prenotazioni di prova (finché nessun calendario è collegato) | `netlify/dati-prova.json` |
 
-Dove manca un dato trovi `[DA COMPLETARE]`: sul sito appare come un'etichetta gialla, così si vede subito cosa manca. `npm run dati-mancanti` li elenca.
+Dove manca un dato trovi `[DA COMPLETARE]` o `null`. `npm run dati-mancanti` li elenca. Nelle schede degli appartamenti le righe senza dato (letti, metri quadri, piano, vista) semplicemente non compaiono.
 
-## Da controllare con il proprietario
+## Appartamenti
 
-Questi dati sono stimati o presi da Villa Mamma, non confermati:
+| App. | Tipo | Piano | Vista / esterno | Ospiti | Animali |
+|---|---|---|---|---|---|
+| Gaia 1 | Bilocale (da confermare) | Terra | Balcone vista montagne | 2-3 | No |
+| Gaia 2 | Trilocale, 2 camere | Terra | da completare | 4 | Su richiesta |
+| Gaia 3 | Trilocale | Secondo | Balcone vista lago, lavastoviglie | 4-5 | No |
+| Gaia 4 | Trilocale superior | da completare | 3 balconi vista lago, terrazzina sul tetto | 4 | No |
+| Gaia 5 | Bilocale | Rialzato | Balcone, vista lago laterale, lavastoviglie | 2-3 | No |
+| Gaia 6 | Bilocale superior | Secondo | 2 balconi vista lago, lavastoviglie | 2 | No |
+| Gaia 7 | Bilocale | Terra | Terrazza sul tetto, vista piscina | 2-3 | Su richiesta |
+| Gaia 8 | Bilocale superior | Terra | Giardino privato, terrazza sul tetto, lavastoviglie | 2-3 | Su richiesta |
 
-- **Appartamenti**: quanti sono (3 codici di registrazione sul vecchio sito), posti letto, letti, metrature, piano e vista. Le foto sono assegnate a Gaia 1, 2 e 3 a occhio.
-- **Prezzi**: sono vuoti. Il sito scrive "Scrivici per il prezzo" e apre WhatsApp.
-- **Stagione** (1 aprile - 31 ottobre), **soggiorno minimo** (2 notti), **sconto diretto** (10%), **tassa di soggiorno** (2 € a persona a notte): valori di Villa Mamma.
-- **Animali**: oggi "non ammessi" ovunque. Il vecchio modulo chiede se si viaggia con un cane.
-- **Coordinate** della villa per la mappa e **CIN / LOC** ufficiali.
+Animali: su richiesta, 5 € a notte, solo in Gaia 2, 7 e 8. CIN e CIR di ogni appartamento sono in `appartamenti.json` e compaiono nel footer.
+
+"Gaia 7 Sottodossi" (Via Sottodossi 19) non è nel sito: ha un altro indirizzo.
+
+## Da completare
+
+- **Foto**: assegnate agli appartamenti a occhio, da confermare.
+- **Prezzi**: vuoti. Il sito scrive "Scrivici per il prezzo" e apre WhatsApp.
+- **Letti e metri quadri**: vuoti. Finché mancano, la riga non compare sul sito.
+- **Stagione** (1 aprile - 31 ottobre), **soggiorno minimo** (2 notti), **sconto diretto** (10%), **tassa di soggiorno** (2 € a persona a notte): valori di partenza, da confermare.
+- **Coordinate** della villa per la mappa.
 - **Recensioni**: oggi c'è solo il voto 4,9 su 5 (41 recensioni su FeWo-direkt). Servono i testi.
 - **Dominio**: ho usato residencevillagaia.com.
 
@@ -42,8 +57,8 @@ Questi dati sono stimati o presi da Villa Mamma, non confermati:
 
 Il sito chiede la disponibilità a `/api/disponibilita`, una funzione Netlify (`netlify/functions/disponibilita.mts`). Legge **Google Calendar** e, se collegati, i **calendari iCal di Booking.com**: un appartamento prenotato in uno qualsiasi dei due non compare tra i liberi.
 
-- **Google Calendar**: un solo calendario. Ogni prenotazione è un evento il cui **titolo contiene il nome dell'appartamento**: `Gaia 1`, `Gaia 2` o `Gaia 3` (maiuscole o minuscole non importa). Variabili Netlify: `GOOGLE_CALENDAR_ID`, `GOOGLE_SERVICE_ACCOUNT_EMAIL`, `GOOGLE_PRIVATE_KEY`.
-- **Booking.com**: link iCal per appartamento nelle variabili `ICAL_GAIA1`, `ICAL_GAIA2`, `ICAL_GAIA3`.
+- **Google Calendar**: un solo calendario. Ogni prenotazione è un evento il cui **titolo contiene il nome dell'appartamento**: `Gaia 1`, `Gaia 2` ... fino a `Gaia 8` (maiuscole o minuscole non importa). Variabili Netlify: `GOOGLE_CALENDAR_ID`, `GOOGLE_SERVICE_ACCOUNT_EMAIL`, `GOOGLE_PRIVATE_KEY`.
+- **Booking.com**: link iCal per appartamento nelle variabili `ICAL_GAIA1`, `ICAL_GAIA2` ... fino a `ICAL_GAIA8`.
 - Se un calendario collegato non risponde, il sito mostra un errore e invita a scrivere su WhatsApp: un appartamento occupato non appare mai libero.
 - Finché non c'è nessun calendario collegato, il sito usa `netlify/dati-prova.json` (lista vuota: tutto libero) e mostra "Disponibilità di prova".
 

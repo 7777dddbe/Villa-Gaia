@@ -4,7 +4,7 @@
   "ogLocale": "de_DE",
   "meta": {
     "title": "Villa Gaia | Ferienwohnungen mit Pool in Malcesine, Gardasee",
-    "description": "Drei Ferienwohnungen mit Pool, Garten und Privatparkplatz in Malcesine am Gardasee. 300 Meter vom See entfernt, in einem ruhigen Olivenhain, 1 km von der Altstadt. Direkt bei uns buchen."
+    "description": "Acht Ferienwohnungen mit Pool, Garten und Privatparkplatz in Malcesine am Gardasee: Zwei- und Dreizimmerwohnungen, viele mit Seeblick. 300 Meter vom See entfernt, in einem ruhigen Olivenhain, 1 km von der Altstadt. Direkt bei uns buchen."
   },
   "nav": {
     "skip": "Zum Inhalt springen",
@@ -88,7 +88,7 @@
   },
   "apartments": {
     "title": "Die Wohnungen",
-    "intro": "Drei Wohnungen im Grünen, im Erdgeschoss und im ersten Stock, alle mit Terrasse oder Balkon.",
+    "intro": "Acht Zwei- und Dreizimmerwohnungen. Im Erdgeschoss mit Garten oder Dachterrasse, in den oberen Stockwerken mit Balkonen zum See.",
     "sleeps": "Für {n} Personen",
     "floor": "Etage",
     "view": "Ausblick",
@@ -102,22 +102,30 @@
     "tabs": "Wohnung auswählen",
     "gallery": "Fotos von {nome}",
     "pets": "Haustiere",
-    "petsYes": "Willkommen",
+    "petsYes": "Auf Anfrage, {euro} € pro Nacht",
     "petsNo": "Nicht erlaubt",
     "sleepsLabel": "Personen",
     "type": "Typ",
     "book": "Daten für {nome} prüfen"
   },
   "types": {
-    "appartamento": "Ferienwohnung"
+    "bilocale": "Zweizimmerwohnung",
+    "bilocale_superior": "Zweizimmerwohnung Superior",
+    "trilocale": "Dreizimmerwohnung",
+    "trilocale_superior": "Dreizimmerwohnung Superior"
   },
   "floors": {
+    "terra": "Erdgeschoss",
+    "rialzato": "Hochparterre",
     "primo": "Erster Stock",
-    "terra": "Erdgeschoss"
+    "secondo": "Zweiter Stock"
   },
   "views": {
-    "giardino": "Garten",
-    "lago_ulivi": "See und Olivenbäume"
+    "lago": "See",
+    "lago_laterale": "Seitlicher Seeblick",
+    "montagne": "Berge",
+    "piscina": "Pool",
+    "giardino_privato": "Privatgarten"
   },
   "beds": {
     "matrimoniale": {
@@ -136,7 +144,13 @@
     "tv": "Satelliten-TV",
     "riscaldamento": "Heizung",
     "piscina": "Pool mit Liegestühlen und Sonnenschirmen",
-    "terrazza": "Terrasse oder Balkon"
+    "balcone": "Balkon",
+    "due_balconi": "2 Balkone",
+    "tre_balconi": "3 Balkone",
+    "terrazza_tetto": "Dachterrasse",
+    "giardino_privato": "Privatgarten",
+    "lavastoviglie": "Geschirrspüler",
+    "due_camere": "2 Schlafzimmer"
   },
   "location": {
     "title": "Lage",
